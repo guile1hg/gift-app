@@ -69,6 +69,7 @@ button{font-family:inherit}
 .gps-pill.mid .gps-dot{background:var(--gold)}
 .gps-pill.bad .gps-dot{background:var(--bad)}
 .leaflet-container{background:#1b1b1b;font-family:'Work Sans',sans-serif}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6)}
 .leaflet-control-attribution{font-size:9px;background:rgba(0,0,0,.6)!important;color:#aaa}
 .leaflet-control-attribution a{color:#ccc}
 .activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}

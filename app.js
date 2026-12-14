@@ -1,5 +1,5 @@
 /* GIFT - MVP funcional
-   Registro de atividade com GPS do navegador, mapa (Leaflet + OpenStreetMap/CARTO)
+   Registro de atividade com GPS do navegador, mapa (Leaflet + OpenStreetMap)
    e armazenamento local no aparelho (IndexedDB). Sem servidor. */
 'use strict';
 {
@@ -112,13 +112,14 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dat
 $('btn-notif').onclick = () => $('notif-panel').classList.add('show');
 
 /* ---------------- Mapa ---------------- */
-const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// Mapa do OpenStreetMap (gratuito, sem chave de API). O tom escuro vem de um filtro no CSS.
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 let map = null, meMarker = null, accCircle = null, routeLines = [];
 function initMap(){
   if (map || !window.L) return;
   map = L.map('map', { zoomControl: false }).setView([-26.9906, -48.6348], 15);
-  L.tileLayer(TILES, { attribution: ATTR, maxZoom: 19, subdomains: 'abcd' }).addTo(map);
+  L.tileLayer(TILES, { attribution: ATTR, maxZoom: 19 }).addTo(map);
 }
 function drawRoute(){
   if (!map || !act) return;
@@ -289,7 +290,7 @@ function openSummary(rec, isNew){
   $('summary-panel').classList.add('show');
   setTimeout(() => {
     if (!window.L) return;
-    if (!sMap){ sMap = L.map('summary-map', { zoomControl: false }); L.tileLayer(TILES, { attribution: ATTR, maxZoom: 19, subdomains: 'abcd' }).addTo(sMap); }
+    if (!sMap){ sMap = L.map('summary-map', { zoomControl: false }); L.tileLayer(TILES, { attribution: ATTR, maxZoom: 19 }).addTo(sMap); }
     sMap.invalidateSize();
     if (sLayer) sMap.removeLayer(sLayer);
     const lines = rec.rota.filter(s => s.length > 1);

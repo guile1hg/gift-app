@@ -7,7 +7,7 @@ Aplicativo web progressivo (PWA) que registra uma atividade física com o GPS do
 - Registro real da atividade: iniciar, pausar, retomar e finalizar.
 - GPS do navegador (`navigator.geolocation.watchPosition`) com filtro de precisão (descarta leituras piores que 35 m) e de saltos impossíveis.
 - Distância pela fórmula de Haversine, tempo, ritmo médio e estimativa de calorias.
-- Mapa com o trajeto desenhado em tempo real (Leaflet + OpenStreetMap/CARTO), no lugar do gráfico do mockup.
+- Mapa com o trajeto desenhado em tempo real (Leaflet + OpenStreetMap, sem chave de API), no lugar do gráfico do mockup.
 - Confirmação antes de encerrar e opção de descartar a atividade.
 - Resumo da atividade com o mapa do percurso, início (verde) e fim (vermelho).
 - Armazenamento local no aparelho com IndexedDB: histórico, distância da semana, meta semanal, sequência de dias, pontos, níveis e insígnias calculados a partir dos dados reais.

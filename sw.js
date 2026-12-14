@@ -1,6 +1,6 @@
 // Service worker do GIFT: permite instalar o app e abrir as telas sem internet.
 // Estratégia "rede primeiro": busca a versão nova e, sem conexão, usa a cópia salva.
-const CACHE = 'gift-v1';
+const CACHE = 'gift-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
